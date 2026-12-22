@@ -10,6 +10,9 @@ const line =
 if (line.length < 1 || line.length > 140) {
   throw new Error(`entry must be 1-140 characters, got ${line.length}`);
 }
+if (/[\r\n]/.test(line)) {
+  throw new Error("entry must be a single line without line breaks");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
